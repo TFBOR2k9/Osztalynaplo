@@ -169,7 +169,6 @@ function showSubjectStatistics() {
             if (!subjectResult) {
                 return;
             }
-
             const average = Number(subjectResult.average);
             totalAverage += average;
             studentCount++;
@@ -188,7 +187,6 @@ function showSubjectStatistics() {
         result.textContent = `Nincs adat ehhez a tantárgyhoz: ${selectedSubject}`;
         return;
     }
-
     const averageForSubject = totalAverage / studentCount;
 
     const classText =
@@ -204,6 +202,6 @@ function showSubjectStatistics() {
         result.textContent = statisticsText;
     } else {
         showSelectedStudent();
-        result.textContent += `\n\n${statisticsText}`;
+        result.textContent = `\n\n${statisticsText}`;
     }
 }
