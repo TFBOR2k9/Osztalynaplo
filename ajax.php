@@ -50,15 +50,6 @@ function generateStudent(): array {
     $names = DATA['firstnames'][$gender];
     $name .= ' '. $names[array_rand($names)];
     $subjects = generateSubjects();
-    /*$subjectsArray = ["matek", "programozás", "rajz", "biológia", "kémia", "történelem", "irodalom", "testnevelés", "angol", "német", "fizika"]; 
-    while (Count($subjects) != 5) {
-        $subject = $subjectsArray[array_rand($subjectsArray)];
-        if (! in_array($subject ,$subjects)) {
-            $grade = rand(1, 5);
-            $subjects[$subject] = $grade;
-        }
-    }
-    */
     $diak = new Tanulo($name, $gender, $subjects); // nem szükséges csak, hogy kipróbáljam a class-t
     return [
         'name' => $diak->name,
@@ -151,17 +142,13 @@ function bestStudent(array $classrooms): ?array
     foreach ($classrooms as $classroom) {
         foreach ($classroom['students'] as $student) {
             $subjectAverages = [];
-
             foreach ($student['subjects'] as $result) {
                 $subjectAverages[] = $result['average'];
             }
-
             if (count($subjectAverages) === 0) {
                 continue;
             }
-
             $overallAverage = array_sum($subjectAverages) / count($subjectAverages);
-
             if (
                 $bestStudent === null ||
                 $overallAverage > $bestStudent['average']
